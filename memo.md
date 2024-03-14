@@ -23,3 +23,6 @@ runner.h:void *runner_main(void *data);
 runner_doiact_undef.h: * based on the values of some macros defined in runner_main.c
 runner_main.c:void *runner_main(void *data) {
 ```
+
+
+engine_config が呼ばれるのは、"swift.c" の main関数内の main loop 前。（場所は1000行と1500行当たりで２回あるのは restart or not)
