@@ -28,6 +28,12 @@ runner_main.c:void *runner_main(void *data) {
 engine_config が呼ばれるのは、"swift.c" の main関数内の main loop 前。（場所は1000行と1500行当たりで２回あるのは restart or not)
 
 
+engine_config で runner_main が走り始める。  
+runner_main の中は２つの無限ループ構造。外側のループは engine_clean() が呼ばれない限り終わらない。  
+内側のループは新しいタスクがなくなるまで終わらない。 
+
+
+
 # swift.c
 Main loop の中に engine_step().  
 engine_step() の中に runner を走らせる engine_launch() がある。  
