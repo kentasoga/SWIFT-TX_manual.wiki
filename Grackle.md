@@ -22,7 +22,7 @@ Grackle マニュアル [https://grackle.readthedocs.io/en/latest/index.html](ht
 `cd grackle`  
 `./configure`  
 `cd src/clib`  
-Make.machine.linux-gnu の調整
+Make.mach.linux-gnu の調整
 ```
 MACH_CFLAGS   = -std=c99
 LOCAL_INCLUDES_HDF5   = -I/home/soga/software/include
