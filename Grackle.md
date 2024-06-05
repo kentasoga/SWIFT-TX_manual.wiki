@@ -46,4 +46,4 @@ Makefile の調整(-lhdf5を追加) `GRACKLE_LIB = -L$(MACH_INSTALL_PREFIX)/lib 
 
 `configure: error: Wrong grackle library version. Please consult the documentation for specifics.`  
 なんで？  
--> SWIFT がサポートしている Grackle のバージョンは 3.2.1 らしい。[https://swift.strw.leidenuniv.nl/docs/SubgridModels/GEAR/index.html#cooling-grackle](https://swift.strw.leidenuniv.nl/docs/SubgridModels/GEAR/index.html#cooling-grackle)
+-> SWIFT がサポートしている Grackle のバージョンは 3.2.1 らしい。[https://swift.strw.leidenuniv.nl/docs/SubgridModels/GEAR/index.html#cooling-grackle](https://swift.strw.leidenuniv.nl/docs/SubgridModels/GEAR/index.html#cooling-grackle)  
