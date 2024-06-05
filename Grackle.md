@@ -45,5 +45,5 @@ Makefile の調整(-lhdf5を追加) `GRACKLE_LIB = -L$(MACH_INSTALL_PREFIX)/lib 
 `./configure --with-chemistry=GEAR_10  --with-cooling=grackle_0  --with-pressure-floor=GEAR --with-stars=GEAR --with-star-formation=GEAR --with-feedback=GEAR --with-grackle=/home/soga/software/grackle` 
 
 `configure: error: Wrong grackle library version. Please consult the documentation for specifics.`  
-なんで？
-SWIFT がサポートしている Grackle のバージョンは 3.2.1 らしい。[https://swift.strw.leidenuniv.nl/docs/SubgridModels/GEAR/index.html#cooling-grackle](https://swift.strw.leidenuniv.nl/docs/SubgridModels/GEAR/index.html#cooling-grackle)
+なんで？  
+>> SWIFT がサポートしている Grackle のバージョンは 3.2.1 らしい。[https://swift.strw.leidenuniv.nl/docs/SubgridModels/GEAR/index.html#cooling-grackle](https://swift.strw.leidenuniv.nl/docs/SubgridModels/GEAR/index.html#cooling-grackle)
