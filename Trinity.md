@@ -14,7 +14,14 @@ Host trinity
 User と IdentityFile は自分のものに設定してください。IdentityFile は秘密鍵の指定です。鍵を作るときに名前を特に指定していなければ、デフォルトでは "id_rsa" です。
 
 # Trinity へのログイン
-`ssh user_name@trinity`
+`ssh user_name@trinity`  
+このコマンドを打つと（鍵を作るときにちゃんと設定していれば）パスワードの入力が求められます。初めてログインする場合は、次のようなメッセージが出力される場合があります：`Are you sure you want to continue connecting (yes/no/[fingerprint])?`。あまり気にせず Yes と入力しましょう。
+うまくいけば次のようなメッセージが出力されます。
+```
+Last login: Fri Jun 14 12:03:43 2024 from hogehoge.ac.jp
+(base) [soga@trinity ~]$
+```
+ssh はハマるポイントが多数あるので、ここまで作業でうまくいかないことがあるときは、詳しい人を見つけて助けてもらいましょう。
 
 # モジュールの設定
 Trinity ではコンパイラ等を自分でインストールせずにロードすることで使用可能です。  
@@ -48,12 +55,14 @@ Currently Loaded Modulefiles:
 ```
 ちなみに失敗していると`No Modulefiles Currently Loaded.`って言われます。
 
-module load を Trinity にログインする度に行うのは面倒だという人は bashrc に書いておきましょう。`~/.bashrc`というファイルがある（ない場合は作る）のでそのファイルに`module load compiler/gcc-6.3.1`を書いておけばログイン時に自動的にロードしてくれます。
+module load を Trinity にログインする度に行うのは面倒だという人は bashrc に書いておきましょう。`~/.bashrc`というファイルがあるので（ない場合は作る）そのファイルに`module load compiler/gcc-6.3.1`を書いておけばログイン時に自動的にロードしてくれます。
 
-ロードしたコンパイラを別のものに変えたい場合がときどきあります。その際、以前にロードしたものをやめたい場合は `module purge` を使うといいでしょう。
+以前にロードしたものをやめたい場合は `module unload [NAME]` を使うといいでしょう。
+
+ロードしたコンパイラを別のものに変えたい場合がときどきあります。そんなときは、`module swith [NAME1] [NAME2]`を使うとよいでしょう。この場合、NAME1からNAME2に切り替わります。
 
 # ジョブの投げ方
-ジョブの投げ方の詳しい解説は研究室Wikiの「各種設定」→「計算機環境」のページにマニュアルがあるのでそちらを参照。  
+ジョブの投げ方の詳しい解説は研究室Wikiの「各種設定」→「計算機環境」のページにマニュアルがあるのでそちらを参照してください。（特に三木さんが書いてくださった"cosmos_howto_v1.1.pdf"は初心者の方が計算機を使う上で必要なことがわかりやすく書いてあるので一度眺めてみるといいと思います。）  
 とりあえず、Trinity で `./a.out` をしたいときに投げるジョブスクリプトは以下のような感じです。
 ```
 #!/bin/bash
