@@ -4,7 +4,7 @@
 ## MUSIC
 
 ## MAGI
-### インストールがmakeまで
+### インストールからmakeまで
 [https://bitbucket.org/ymiki/magi/src/master/](https://bitbucket.org/ymiki/magi/src/master/)
 リンクからコードを取ってきて指示通りに build & make すればとりあえず動く。個人的に嵌った箇所のログを残しておく。
 * Cmake version > 3.xx.x が必要。バージョンが古い場合は右のコマンドを打つ。`pip3 install cmake --upgrade`
