@@ -1,1 +1,11 @@
-あ
+# 初期条件作成
+宇宙論的な初期条件と孤立銀河の初期条件の2種類を扱えるようになることが目標。そのために、前者では MUSIC、後者には MAGI を用いる。以下、これらのコードのインストールと使い方のレビュー。
+
+## MUSIC
+
+## MAGI
+[https://bitbucket.org/ymiki/magi/src/master/](https://bitbucket.org/ymiki/magi/src/master/)
+上記リンクからコードを取ってきて指示通りに build make すればとりあえず動く。個人的に嵌った箇所のログを残しておく。
+* Cmake version > 3.xx.x . バージョンが古い場合は右のコマンドを打つ。`pip3 install cmake --upgrade`
+* Intel コンパイラでは make できなかった。コンパイルが通ったのは gcc-6.3.1。
+* libiomp5.so が必要らしいので Intel コンパイラの module load はしないといけない。
