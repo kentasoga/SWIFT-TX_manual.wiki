@@ -5,7 +5,7 @@
 
 ## MAGI
 [https://bitbucket.org/ymiki/magi/src/master/](https://bitbucket.org/ymiki/magi/src/master/)
-上記リンクからコードを取ってきて指示通りに build make すればとりあえず動く。個人的に嵌った箇所のログを残しておく。
+リンクからコードを取ってきて指示通りに build & make すればとりあえず動く。個人的に嵌った箇所のログを残しておく。
 * Cmake version > 3.xx.x . バージョンが古い場合は右のコマンドを打つ。`pip3 install cmake --upgrade`
 * Intel コンパイラでは make できなかった。コンパイルが通ったのは gcc-6.3.1。
 * libiomp5.so が必要らしいので Intel コンパイラの module load はしないといけない。
