@@ -24,7 +24,9 @@ wiki の別ページにすでにまとめてあるのでそちらをご参照く
 
 
 # SWIFT Data 形式
+![Uploading Screenshot 2024-07-16 at 13-42-35 SWIFT_code_paper_2305.13380v2.pdf.png…]()
 SWIFT は Gadget-2 の type3 形式をサポートしている。type3 とは Gadget 形式かつ HDF5 ファイルであることを意味する。ただし、粒子の種類を管理する PartType や宇宙論的な計算における単位系に変更があるので以下にまとめる。 
+
 
 ## PartType の定義変更
 | PartType |     SWIFT     |   Gadget-2  |
