@@ -2,6 +2,9 @@
 宇宙論的な初期条件と孤立銀河の初期条件の2種類を扱えるようになることが目標。そのために、前者では MUSIC、後者には MAGI を用いる。以下、これらのコードのインストールと使い方のレビュー。
 
 ## MUSIC
+wiki の別ページにすでにまとめてあるのでそちらをご参照ください。
+[https://github.com/kentasoga/SWIFT-TX_manual/wiki/%E5%AE%87%E5%AE%99%E8%AB%96%E7%9A%84%E3%81%AA%E5%88%9D%E6%9C%9F%E6%9D%A1%E4%BB%B6%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9](https://github.com/kentasoga/SWIFT-TX_manual/wiki/%E5%AE%87%E5%AE%99%E8%AB%96%E7%9A%84%E3%81%AA%E5%88%9D%E6%9C%9F%E6%9D%A1%E4%BB%B6%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9)
+
 
 ## MAGI
 ### インストールからmakeまで
