@@ -69,7 +69,7 @@ FILE_CONTENTS {
 }
 ```
 上述のように PartType2, 3 が Gadget-2 と SWIFT で定義が異なるため、以下では PartType2, 3 を PartType1 に追加することと、それに伴う Header の修正を行う Python code を以下に載せる。
-```
+```python
 import h5py
 import numpy as np
 
@@ -145,4 +145,41 @@ with h5py.File('ltg.hdf5', 'a') as f:
     # Add "boxsize" and "dimension".
     header.attrs['BoxSize'] = MaxValue*1.0001
     header.attrs['Dimension'] = 3
+```
+このコードを使って初期条件を変換したファイルの中身は次の通り。
+```
+HDF5 "ltg.hdf5" {
+FILE_CONTENTS {
+ group      /
+ group      /Header
+ group      /PartType1
+ dataset    /PartType1/Coordinates
+ dataset    /PartType1/Masses
+ dataset    /PartType1/ParticleIDs
+ dataset    /PartType1/Velocities
+ }
+}
+```
+パッと見うまくいっている。しかし、この初期条件を SWIFT で計算させようとすると次のようなエラーが出力される。  
+`[00001.7] space.c:space_init():1374: Not all g-particles are within the specified domain.`  
+
+このエラーを出力するコードを覗いてみると、
+```c
+    /* Same for the gparts */
+    if (periodic) {
+      for (size_t k = 0; k < Ngpart; k++)
+        for (int j = 0; j < 3; j++) {
+          while (gparts[k].x[j] < 0) gparts[k].x[j] += s->dim[j];
+          while (gparts[k].x[j] >= s->dim[j]) gparts[k].x[j] -= s->dim[j];
+        }
+    } else {
+      for (size_t k = 0; k < Ngpart; k++)
+        for (int j = 0; j < 3; j++)
+          if (gparts[k].x[j] < 0 || gparts[k].x[j] >= s->dim[j])
+            error("Not all g-particles are within the specified domain.");
+    }
+```
+となっている。
+
+
 ```
