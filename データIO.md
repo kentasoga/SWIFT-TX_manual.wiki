@@ -44,3 +44,105 @@ Gadget-2 における速度の定義はスケール因子 $a$ と固有速度 $v
 ## MAGI の初期条件を変換
 >[!WARNING]
 >現時点では変換した初期条件を SWIFT で使うことに失敗しています。それにも関わらず、なぜこの項目あるかというと、せっかく行ったこれまでの作業を"抹消"してしまうのはもったいないので、現時点でどこまで行きついたかの履歴を残すことが目的です。したがって、この項目を読んですぐに MAGI 初期条件を SWIFT で使えるわけではないことにご注意ください。
+
+MAGI で作成した Gadget 形式の HDF5 ファイルの中身  
+```
+FILE_CONTENTS {
+ group      /
+ group      /Header
+ group      /PartType1
+ dataset    /PartType1/Coordinates
+ dataset    /PartType1/Masses
+ dataset    /PartType1/ParticleIDs
+ dataset    /PartType1/Velocities
+ group      /PartType2
+ dataset    /PartType2/Coordinates
+ dataset    /PartType2/Masses
+ dataset    /PartType2/ParticleIDs
+ dataset    /PartType2/Velocities
+ group      /PartType3
+ dataset    /PartType3/Coordinates
+ dataset    /PartType3/Masses
+ dataset    /PartType3/ParticleIDs
+ dataset    /PartType3/Velocities
+ }
+}
+```
+上述のように PartType2, 3 が Gadget-2 と SWIFT で定義が異なるため、以下では PartType2, 3 を PartType1 に追加することと、それに伴う Header の修正を行う Python code を以下に載せる。
+```
+import h5py
+import numpy as np
+
+def append_datasets(source_group, target_group, dataset_name):
+
+    # Get the source and data.
+    if dataset_name in source_group:
+        source_data = source_group[dataset_name][:]
+        target_data = target_group[dataset_name][:]
+        
+        # Combine data.
+        combined_data = np.concatenate((target_data, source_data), axis=0)
+        
+        # Delete and create new data
+        del target_group[dataset_name]
+        target_group.create_dataset(dataset_name, data=combined_data)
+
+with h5py.File('ltg.hdf5', 'a') as f:
+
+    parttype1 = f['/PartType1']
+    parttype2 = f.get('/PartType2')
+    parttype3 = f.get('/PartType3')
+    
+    header = f['/Header']
+    
+    datasets = ['Coordinates', 'Masses', 'ParticleIDs', 'Velocities']
+
+    # Calculate max value of coodinate
+    MaxValue1 = np.max(parttype1['Coordinates'][:])
+    MaxValue2 = np.max(parttype2['Coordinates'][:])
+    MaxValue3 = np.max(parttype3['Coordinates'][:])
+    MaxValue = max(MaxValue1, MaxValue2, MaxValue3)
+    
+    # PartType2 -> PartType1
+    if parttype2 is not None:
+        for dataset in datasets:
+            append_datasets(parttype2, parttype1, dataset)
+    
+    # PartType3 -> PartType1
+    if parttype3 is not None:
+        for dataset in datasets:
+            append_datasets(parttype3, parttype1, dataset)
+    
+    # Modify NumPart_ThisFile and NumPart_Total in the Header.
+    num_part_this_file = header.attrs['NumPart_ThisFile']
+    num_part_total = header.attrs['NumPart_Total']
+    
+    if parttype2 is not None:
+        num_part_this_file[1] += num_part_this_file[2]
+        num_part_total[1] += num_part_total[2]
+        num_part_this_file[2] = 0
+        num_part_total[2] = 0
+    
+    if parttype3 is not None:
+        num_part_this_file[1] += num_part_this_file[3]
+        num_part_total[1] += num_part_total[3]
+        num_part_this_file[3] = 0
+        num_part_total[3] = 0
+    
+    # Save
+    header.attrs['NumPart_ThisFile'] = num_part_this_file
+    header.attrs['NumPart_Total'] = num_part_total
+    
+    # Delete PartType2 PartType3
+    if parttype2 is not None:
+        del f['/PartType2']
+    if parttype3 is not None:
+        del f['/PartType3']
+
+    # Make "Header" if it does not exist.
+    header = f.require_group('Header')
+    
+    # Add "boxsize" and "dimension".
+    header.attrs['BoxSize'] = MaxValue*1.0001
+    header.attrs['Dimension'] = 3
+```
