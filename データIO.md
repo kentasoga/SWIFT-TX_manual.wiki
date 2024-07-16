@@ -24,6 +24,10 @@ wiki の別ページにすでにまとめてあるのでそちらをご参照く
 
 
 # SWIFT Data 形式
+## はじめに
+この項目は公式マニュアルに書いてあることのうち、個人的に気を付けたほうがいいところを抜き出したものです。言い方を変えれば、注意深い読者にとってこの項目は情報量が落ちた公式マニュアルの劣化版です。せっかちな方ははじめから公式マニュアルを読んだほうがよろしいかと思います。  
+[公式マニュアルの初期条件に関するページ](https://swift.strw.leidenuniv.nl/docs/InitialConditions/index.html#)
+
 ![Screenshot 2024-07-16 at 13-52-56 SWIFT_code_paper_2305 13380v2 pdf](https://github.com/user-attachments/assets/5b43e71f-23bf-4878-805c-db9d6f4e2daf)  
 SWIFT は Gadget-2 の mode 3 形式をサポートしている（とされている）。mode 3 とは Gadget 形式かつ HDF5 ファイルであることを意味する。残念ながら、筆者が MAGI で Gadget-2 mode 3 形式で作ったデータを SWIFT で使うことはできなかった。（これはSWIFTがいけないのかMAGIが間違えているかはよくわかりませんが、）SWIFT に必要なヘッダー情報が欠落していたり、PartType の変更があったことが原因かと思われる。ここでは、粒子の種類を管理する PartType や宇宙論的な計算における単位系に変更があるので以下にまとめる。 
 
