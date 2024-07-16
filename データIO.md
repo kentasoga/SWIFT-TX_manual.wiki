@@ -15,3 +15,18 @@
 以下は筆者用の備忘録。
 
 * ~~DUSE_HDF5=ON にするときは、mabe PATH を切っておかないとコンパイルが通らない。たぶん、何かのディレクトリとぶつかってる。~~
+
+
+# SWIFT Data 形式
+SWIFT は Gadget-2 の type3 形式をサポートしている。type3 とは Gadget 形式かつ HDF5 ファイルであることを意味する。ただし、粒子の種類を管理する PartType や宇宙論的な計算における単位系に変更があるのでいかにまとまる。 
+
+## PartType の定義変更
+| PartType |     SWIFT     |   Gadget-2  |
+|----------|---------------|-------------|
+|    0     |      Gas      |     Gas     |
+|    1     |  Dark matter  | Dark matter |
+|    2     | Background DM |    Disk     |
+|    3     |     Sinks     |    Bulge    |
+|    4     |     Stars     |    Stars    |
+|    5     |  Black Holes  |    Bndry    |
+|    6     |  Neutrino DM  |      x      |
