@@ -51,7 +51,7 @@ Gadget-2 における速度の定義はスケール因子 $a$ と固有速度 $v
 
 # データファイルの作り方
 ## 簡単な例
-重力多体問題で等質量の N 個の粒子に位置と速度を乱数で与えて初期条件を作る場合を考える。この場合、swiftsimio にサンプルプログラムがあるので、それを参考にするとよい: [https://swiftsimio.readthedocs.io/en/latest/creating_initial_conditions/index.html](https://swiftsimio.readthedocs.io/en/latest/creating_initial_conditions/index.html)。
+重力多体問題で等質量の N 個の粒子に位置と速度を乱数で与えて初期条件を作る場合を考える。この場合、swiftsimio にサンプルプログラムがあるので、それを参考にするとよい: [https://swiftsimio.readthedocs.io/en/latest/creating_initial_conditions/index.html](https://swiftsimio.readthedocs.io/en/latest/creating_initial_conditions/index.html)。ただし、サンプルプログラムは流体用の初期条件を作る場合なので、例えば`x.gas.coordinates = ...` の gas の部分を `dark_matter` に変更する必要あり。
 
 
 ## MAGI の初期条件を変換
