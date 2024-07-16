@@ -194,3 +194,56 @@ FILE_CONTENTS {
 ## MUSIC 初期条件を変換
 wiki の別ページにすでにまとめてあるのでそちらをご参照ください。
 [https://github.com/kentasoga/SWIFT-TX_manual/wiki/%E5%AE%87%E5%AE%99%E8%AB%96%E7%9A%84%E3%81%AA%E5%88%9D%E6%9C%9F%E6%9D%A1%E4%BB%B6%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9](https://github.com/kentasoga/SWIFT-TX_manual/wiki/%E5%AE%87%E5%AE%99%E8%AB%96%E7%9A%84%E3%81%AA%E5%88%9D%E6%9C%9F%E6%9D%A1%E4%BB%B6%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9)
+
+
+# 計算結果の加工の仕方
+ここでは、SWIFT が出力したデータから知りたい物理量を ascii で出力する方法を解説する。（意図は、とりあえず ascii にさえできれば解析や可視化はできるだろう、という程度です。）まず、はじめにするべきことは、出力された HDF5 ファイルがどのような構造を持っているかを把握することである。これをするには次のコマンドを使用する: `h5dump -n FileName`。このコマンドを打つと、例えば次のような出力を得る。
+```
+HDF5 "ics_1Mpc.dat.hdf5" {
+FILE_CONTENTS {
+ group      /
+ group      /Header
+ group      /Parameters
+ group      /PartType1
+ dataset    /PartType1/Coordinates
+ dataset    /PartType1/Masses
+ dataset    /PartType1/ParticleIDs
+ dataset    /PartType1/Velocities
+ group      /Units
+ }
+}
+```
+以下に PartType1/coordinates を読み込む python code を掲載しておく。
+```python
+import h5py
+import numpy as np
+import argparse
+
+def read_hdf5_and_write_ascii(input_file, output_file):
+
+    # Read data.
+    with h5py.File(input_file, 'r') as f:
+        coordinates = f['/PartType1/Coordinates'][:]
+        velocities = f['/PartType1/Velocities'][:]
+        masses = f['/PartType1/Masses'][:]
+        particle_ids = f['/PartType1/ParticleIDs'][:]
+
+    # Write data
+    with open(output_file, 'w') as f:
+        f.write("# x y z vx vy vz ID\n")
+        for coord, vel, mass, pid in zip(coordinates, velocities, masses, particle_ids):
+            x, y, z = coord
+            vx, vy, vz = vel
+            f.write(f"{x} {y} {z} {vx} {vy} {vz} {pid}\n")
+
+def main():
+
+    input_file = 'input.hdf5'
+    output_file = 'output.txt'
+
+    read_hdf5_and_write_ascii(input_file, output_file)
+
+if __name__ == "__main__":
+    main()
+```
+
